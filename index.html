@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snapshot</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --accent: #3AAFCF;
+    --accent-dark: #2C8AA8;
+    --dark: #1B2430;
+  }
+
+  body{
+    font-family: 'Poppins', sans-serif;
+    padding-left: 64px;
+    color: #333;
+  }
+
+  .sidebar{
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 64px;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 24px;
+    gap: 30px;
+    z-index: 1030;
+  }
+  .sidebar a{
+    color: rgba(255,255,255,.65);
+    font-size: 1.25rem;
+    transition: color .2s;
+  }
+  .sidebar a:hover{ color: #fff; }
+
+
+  .hero{
+    min-height: 100vh;
+    background:
+    linear-gradient(rgba(10,12,16,.55), rgba(10,12,16,.65)), url('assets/banner.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 2rem 1.25rem;
+  }
+  .hero h1{
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+  .hero p{
+    color: rgba(255,255,255,.85);
+  }
+  .hero a.brand-link{
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .hero a.brand-link:hover{ text-decoration: underline; }
+
+/
+  .section-title{
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: .5px;
+    margin-bottom: 2.75rem;
+    position: relative;
+    padding-bottom: 14px;
+  }
+  .section-title::after{
+    content: "";
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 46px; height: 3px;
+    background: var(--accent);
+  }
+
+
+  .gallery-img{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+    transition: transform .35s ease, opacity .35s ease;
+  }
+  .gallery-item{ overflow: hidden; }
+  .gallery-item:hover .gallery-img{
+    transform: scale(1.06);
+    opacity: .88;
+  }
+
+  .btn-accent{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-accent:hover{
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #fff;
+  }
+
+  .about-section{ background: #ececec; }
+
+  .social-icons a{
+    width: 40px; height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #bbb;
+    border-radius: 50%;
+    color: #555;
+    margin-right: 10px;
+    font-size: 1rem;
+    transition: all .2s;
+  }
+  .social-icons a:hover{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .form-control:focus{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 .2rem rgba(58,175,207,.25);
+  }
+
+  footer small a{
+    color: var(--accent);
+    text-decoration: none;
+  }
+  footer small a:hover{ text-decoration: underline; }
+</style>
+</head>
+<body>
+
+
+<nav class="sidebar">
+  <a href="#home" title="Home"><i class="bi bi-house-door-fill"></i></a>
+  <a href="#gallery" title="Gallery"><i class="bi bi-camera-fill"></i></a>
+  <a href="#about" title="About / Contact"><i class="bi bi-file-earmark-text-fill"></i></a>
+</nav>
+
+<header id="home" class="hero">
+  <div>
+    <h1 class="display-5 mb-3">Hey, I'm Snapshot</h1>
+    <p class="mb-4">A fully responsive gallery template by <a href="#" class="brand-link">TEMPLATED</a></p>
+    <a href="#gallery" class="btn btn-dark px-4 py-2 rounded-1">Continue</a>
+  </div>
+</header>
+
+
+<section id="gallery" class="py-5 bg-white">
+  <div class="container">
+    <h2 class="section-title">What's New</h2>
+
+    <div class="row row-cols-2 row-cols-md-4 g-3">
+      <div class="col gallery-item">
+        <img src="assets\01.jpg" class="gallery-img" alt="Portrait">
+      </div>
+      <div class="col gallery-item">
+        <img src="assets\02.jpg" class="gallery-img" alt="Temple">
+      </div>
+      <div class="col gallery-item">
+        <img src="assets\03.jpg" class="gallery-img" alt="Truck">
+      </div>
+      <div class="col gallery-item">
+        <img src="assets\05.jpg" class="gallery-img" alt="Road trip">
+      </div>
+      <div class="col gallery-item">
+        <img src="assets\05.jpg" class="gallery-img" alt="Lantern path">
+      </div>
+      <div class="col gallery-item">
+        <img src="assets\06.jpg" class="gallery-img" alt="Leather bag">
+      </div>
+      <div class="col gallery-item">
+        <img src="assets\07.jpg" class="gallery-img" alt="Street style">
+      </div>
+      <div class="col gallery-item">
+        <img src="assets\09.jpg" class="gallery-img" alt="Mountains">
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="#" class="btn btn-accent px-4 py-2 rounded-1">Full Gallery</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="about" class="about-section py-5">
+  <div class="container">
+    <div class="row g-5">
+
+      <div class="col-12 col-md-6">
+        <h3 class="mb-3 fw-semibold">About Me</h3>
+        <p class="text-secondary">
+          Mus sed interdum nunc dictum rutrum scelerisque erat a parturient condimentum potenti
+          dapibus vestibulum condimentum per tristique porta. Torquent a ut consectetur a vel
+          ullamcorper a commodo a mattis ipsum class quam sed eros vestibulum quisque a eu nulla
+          scelerisque a elementum vestibulum.
+        </p>
+        <p class="text-secondary">
+          Aliquet dolor ultricies sem rhoncus dolor ullamcorper pharetra dis condimentum
+          ullamcorper rutrum vehicula id nisi vel aptent orci litora hendrerit penatibus erat ad
+          sit. In a semper velit eleifend a viverra adipiscing a phasellus urna praesent
+          parturient integer ultrices montes parturient suscipit posuere quis aenean.
+        </p>
+
+        <h5 class="mt-4 mb-3 fw-semibold">Follow Me</h5>
+        <div class="social-icons">
+          <a href="#" title="Twitter"><i class="bi bi-twitter"></i></a>
+          <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <h3 class="mb-3 fw-semibold">Get in Touch</h3>
+        <form onsubmit="return false;">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" placeholder="Name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="Email">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="5" placeholder="Message"></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent w-100 py-2 rounded-1">Send Message</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<footer class="text-center py-3 bg-white border-top">
+  <small class="text-muted">&copy; Untitled Design: <a href="#">TEMPLATED</a>. Images: <a href="#">Unsplash</a>.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
